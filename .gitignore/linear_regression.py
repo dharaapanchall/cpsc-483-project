@@ -1,24 +1,7 @@
-"""
-CPSC 483 Project - Phase 3 (individual): Linear Regression
-Author: Julie Yun
-
-Predicts an actor's billing position (1 = top billed ... 15) in a Marvel
-production from their previous appearances and character history.
-
-Input : data_processed/train_scaled.csv, data_processed/test_scaled.csv
-        (produced by preprocess.py)
-Output: results/linear_regression/
-          metrics.csv              - test-set metrics for every model
-          cv_results.csv           - 5-fold cross-validation on the training set
-          coefficients.csv         - learned coefficients (standardized features)
-          pred_vs_actual.png       - predicted vs. actual billing
-          coefficients.png         - which features push billing up / down
-          residuals.png            - residuals vs. predicted
-          error_by_history.png     - error for debut vs. returning actors
-
-Run:  python linear_regression.py
-Libraries: pandas, NumPy, scikit-learn, matplotlib
-"""
+# CPSC 483 Project - Phase 3: Linear Regression
+# Julie Yun
+# Predicts billing position in Marvel productions using actor/character history.
+# Run: python linear_regression.py  
 
 from pathlib import Path
 
@@ -48,8 +31,6 @@ plt.rcParams.update({
 })
 
 # 1. Load data
-# billing_tier is the classification version of billing_position, so drop it from X
-# to avoid leaking the answer.
 train = pd.read_csv(DATA / "train_scaled.csv")
 test = pd.read_csv(DATA / "test_scaled.csv")
 TARGETS = ["billing_position", "billing_tier"]
@@ -58,9 +39,6 @@ X_test, y_test = test.drop(columns=TARGETS), test["billing_position"]
 print(f"Train: {X_train.shape}, Test: {X_test.shape}")
 
 # 2. Models
-# Baseline: always predicts mean training billing (the model needs to beat this to be useful)
-# OLS: main model; Ridge: several features are strongly correlated (best/mean/last billing),
-# which makes plain OLS coefficients unstable, so Ridge is included for comparison.
 models = {
     "Baseline (mean)": DummyRegressor(strategy="mean"),
     "Linear Regression": LinearRegression(),
@@ -92,9 +70,6 @@ cv_df.to_csv(OUT / "cv_results.csv", index=False)
 print("\n5-fold CV on training set:\n", cv_df.to_string(index=False))
 
 # 4. Train on full training set, evaluate on test set
-# Clip predictions to 1..15 since linear regression can go out of range.
-# Tier accuracy converts position to Lead/Supporting/Minor so we can compare
-# with teammates' classification models.
 rows, preds = [], {}
 for name, model in models.items():
     model.fit(X_train, y_train)
@@ -114,7 +89,6 @@ print("\nTest-set results:\n", metrics.to_string(index=False))
 print(f"\nRidge chosen alpha: {models['Ridge (alpha tuned by CV)'].alpha_:.3f}")
 
 # 5. Coefficients (features are standardized so magnitudes are comparable)
-# Negative coefficient = lower position number = billed HIGHER (closer to #1)
 lr = models["Linear Regression"]
 ridge = models["Ridge (alpha tuned by CV)"]
 coef = pd.DataFrame({"feature": X_train.columns,
