@@ -118,7 +118,7 @@ fig, ax = plt.subplots(figsize=(7, 6.5))
 colors = [BLUE if v < 0 else ORANGE for v in c.values]
 ax.barh(c.index, c.values, color=colors, height=0.6)
 ax.axvline(0, color=MUTED, linewidth=1)
-ax.set(xlabel="Coefficient (change in billing position per 1 std. dev.)\n"
+ax.set(xlabel="Linear Regression Coefficient\n"
               "Blue = billed higher (closer to #1)     Orange = billed lower",
        title="Linear regression coefficients")
 ax.grid(axis="y", visible=False)
