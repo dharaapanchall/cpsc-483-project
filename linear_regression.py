@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyRegressor
-from sklearn.linear_model import LinearRegression, RidgeCV
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import (accuracy_score, mean_absolute_error,
                              mean_squared_error, r2_score)
 from sklearn.model_selection import KFold, cross_validate
@@ -42,7 +42,6 @@ print(f"Train: {X_train.shape}, Test: {X_test.shape}")
 models = {
     "Baseline (mean)": DummyRegressor(strategy="mean"),
     "Linear Regression": LinearRegression(),
-    "Ridge (alpha tuned by CV)": RidgeCV(alphas=np.logspace(-3, 3, 50)),
 }
 
 
@@ -86,16 +85,13 @@ for name, model in models.items():
 metrics = pd.DataFrame(rows).round(3)
 metrics.to_csv(OUT / "metrics.csv", index=False)
 print("\nTest-set results:\n", metrics.to_string(index=False))
-print(f"\nRidge chosen alpha: {models['Ridge (alpha tuned by CV)'].alpha_:.3f}")
 
 # 5. Coefficients (features are standardized so magnitudes are comparable)
 lr = models["Linear Regression"]
-ridge = models["Ridge (alpha tuned by CV)"]
 coef = pd.DataFrame({"feature": X_train.columns,
-                     "linear_regression": lr.coef_,
-                     "ridge": ridge.coef_}).sort_values("ridge")
+                     "coefficient": lr.coef_}).sort_values("coefficient")
 coef.round(4).to_csv(OUT / "coefficients.csv", index=False)
-print("\nIntercept (LR):", round(lr.intercept_, 3))
+print("\nIntercept:", round(lr.intercept_, 3))
 print(coef.round(3).to_string(index=False))
 
 # 6. Figures
@@ -116,15 +112,15 @@ ax.text(0.5, 15.3, f"MAE {m_lr.MAE:.2f}   RMSE {m_lr.RMSE:.2f}   R² {m_lr.R2:.2
         color=INK, fontsize=9)
 fig.tight_layout(); fig.savefig(OUT / "pred_vs_actual.png"); plt.close(fig)
 
-# 6b. Coefficients - Ridge version plotted; OLS distorted by multicollinearity (both in .csv)
-c = coef.set_index("feature")["ridge"].sort_values()
+# 6b. Coefficients
+c = coef.set_index("feature")["coefficient"].sort_values()
 fig, ax = plt.subplots(figsize=(7, 6.5))
 colors = [BLUE if v < 0 else ORANGE for v in c.values]
 ax.barh(c.index, c.values, color=colors, height=0.6)
 ax.axvline(0, color=MUTED, linewidth=1)
 ax.set(xlabel="Coefficient (change in billing position per 1 std. dev.)\n"
               "Blue = billed higher (closer to #1)     Orange = billed lower",
-       title="Ridge-regularized linear regression coefficients")
+       title="Linear regression coefficients")
 ax.grid(axis="y", visible=False)
 fig.tight_layout(); fig.savefig(OUT / "coefficients.png"); plt.close(fig)
 
