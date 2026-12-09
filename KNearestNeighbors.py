@@ -13,15 +13,15 @@ from sklearn.metrics import (mean_absolute_error,
                              r2_score)
 
 # for data import on colab
-testing_csv = "https://github.com/dharaapanchall/cpsc-483-project/blob/main/project/data_processed/test.csv?raw=true"
-testing = pd.read_csv(testing_csv, encoding='utf-8')
+# testing_csv = "https://github.com/dharaapanchall/cpsc-483-project/blob/main/project/data_processed/test.csv?raw=true"
+# testing = pd.read_csv(testing_csv, encoding='utf-8')
 
-train_csv = "https://github.com/dharaapanchall/cpsc-483-project/blob/main/project/data_processed/train.csv?raw=true"
-training = pd.read_csv(train_csv, encoding='utf-8')
+# train_csv = "https://github.com/dharaapanchall/cpsc-483-project/blob/main/project/data_processed/train.csv?raw=true"
+# training = pd.read_csv(train_csv, encoding='utf-8')
 
-# # turn csv files into pandas DataFrames
-# training = pd.read_csv("train.csv")
-# testing = pd.read_csv("test.csv")
+# turn csv files into pandas DataFrames
+training = pd.read_csv("train.csv")
+testing = pd.read_csv("test.csv")
 
 # separate out the target variable
 X_train = training.drop(columns=["billing_position"])
