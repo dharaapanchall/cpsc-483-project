@@ -86,7 +86,16 @@ knn_results = pd.DataFrame({
 knn_values = [3,5,7,9,11,15]
 knn_tests = []
 
-for kVal in knn_values:
+knn_values = [3,5,7,9,11,15]
+knn_tests = []
+
+fig1, axes1 = plt.subplots(2, 3, figsize=(18,10))
+fig1, axes2 = plt.subplots(2, 3, figsize=(18,10))
+
+axes1 = axes1.flatten()
+axes2 = axes2.flatten()
+
+for i, kVal in enumerate(knn_values):
   knn_model = KNeighborsRegressor(n_neighbors=kVal,
                           weights="distance",
                           metric="euclidean")
@@ -131,6 +140,40 @@ for kVal in knn_values:
       "RMSE": kVal_rmse,
       "R2": kVal_r2
   })
+
+  # Actual vs Predicted graph
+  ax1 = axes1[i]
+
+  ax1.scatter(y_test, y_prediction, alpha=0.5)
+  ax1.plot([1,15], [1,15], 'r--')
+  ax1.set_xlabel("Actual Billing Position")
+  ax1.set_ylabel("Predicted Billing Position")
+  # ax1.set_suptitle("KNN: Actual vs. Predicted Billing Position")
+  ax1.set_title(f"For K-Value = {kVal}")
+  ax1.set_xlim(1,15)
+  ax1.set_ylim(1,15)
+
+  # visualize where errors are
+  ax2 = axes2[i]
+
+  errors = y_test - y_prediction
+  
+  sns.histplot(errors,bins=15, kde=True, ax=ax2)
+
+  ax2.set_xlabel("Prediction Error")
+  ax2.set_ylabel("Frequency")
+  # plt.set_suptitle("KNN Prediction Error Distribution")
+  ax2.set_title(f"For K-Value = {kVal}")
+  # plt.show()
+  # print()
+
+fig1.suptitle("KNN: Actual vs. Predicted Billing Position", fontsize=16)
+fig1.tight_layout(rect=[0,0,1,0.95])
+
+fig1.suptitle("KNN Prediction Error Distribution", fontsize=16)
+fig1.tight_layout(rect=[0,0,1,0.95])
+
+plt.show()
 
 knn_test_results = pd.DataFrame(knn_tests)
 print(knn_test_results.head(15))
