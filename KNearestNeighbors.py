@@ -90,7 +90,7 @@ knn_values = [3,5,7,9,11,15]
 knn_tests = []
 
 fig1, axes1 = plt.subplots(2, 3, figsize=(18,10))
-fig1, axes2 = plt.subplots(2, 3, figsize=(18,10))
+fig2, axes2 = plt.subplots(2, 3, figsize=(18,10))
 
 axes1 = axes1.flatten()
 axes2 = axes2.flatten()
@@ -167,11 +167,12 @@ for i, kVal in enumerate(knn_values):
   # plt.show()
   # print()
 
+
 fig1.suptitle("KNN: Actual vs. Predicted Billing Position", fontsize=16)
 fig1.tight_layout(rect=[0,0,1,0.95])
 
-fig1.suptitle("KNN Prediction Error Distribution", fontsize=16)
-fig1.tight_layout(rect=[0,0,1,0.95])
+fig2.suptitle("KNN Prediction Error Distribution", fontsize=16)
+fig2.tight_layout(rect=[0,0,1,0.95])
 
 plt.show()
 
