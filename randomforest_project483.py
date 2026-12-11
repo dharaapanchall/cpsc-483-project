@@ -18,8 +18,8 @@ from sklearn.metrics import mean_squared_error
 from sklearn.metrics import r2_score
 
 #load the dataset
-train = pd.read_csv("train.csv")
-test = pd.read_csv("test.csv")
+train = pd.read_csv("project/data_processed/train.csv")
+test = pd.read_csv("project/data_processed/test.csv")
 
 #sort training data by release year
 train = train.sort_values("year")

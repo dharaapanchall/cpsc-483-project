@@ -1,0 +1,24 @@
+feature,coefficient
+actor_is_debut,-2.4981
+actor_prior_appearances,-1.6426
+actor_prior_best_billing,-0.6094
+is_tv_series,-0.4848
+actor_prior_same_char_count,-0.3457
+actor_years_since_last,-0.3103
+universe_Pre-MCU,-0.216
+universe_MCU,-0.1063
+is_animated,0.0
+actor_prior_lead_count,0.0636
+universe_Fox / X-Men,0.0735
+year,0.2071
+is_voice_role,0.227
+universe_Sony / Spider-Man,0.2489
+char_prior_appearances,0.4774
+char_seen_before,0.6488
+actor_prior_mcu_appearances,0.6965
+actor_last_billing,0.7026
+actor_years_since_first,0.7141
+actor_prior_mean_billing,1.239
+char_prior_best_billing,1.9014
+actor_reprising_role,2.3441
+is_uncredited,5.3271

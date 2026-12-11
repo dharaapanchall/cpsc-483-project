@@ -14,11 +14,15 @@ python preprocess.py
 
 Expects the raw Kaggle CSVs in `data_raw/`. Writes everything to `data_processed/`.
 
-Models (run after preprocessing):
+Models (run after preprocessing, from the repo root):
 
 ```
 pip install matplotlib
-python linear_regression.py      # Julie Yun - writes results/linear_regression/
+python linear_regression.py        # Julie Yun
+python randomforest_project483.py  # Dhara Panchall
+python support_vector_regression.py  # (SVR)
+python Decision_Tree.py            # (Decision Tree)
+python KNearestNeighbors.py        # Lexie Riley
 ```
 
 Language: Python 3. Libraries: pandas, NumPy, scikit-learn.

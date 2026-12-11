@@ -20,8 +20,8 @@ from sklearn.metrics import (mean_absolute_error,
 # training = pd.read_csv(train_csv, encoding='utf-8')
 
 # turn csv files into pandas DataFrames
-training = pd.read_csv("train.csv")
-testing = pd.read_csv("test.csv")
+training = pd.read_csv("project/data_processed/train.csv")
+testing = pd.read_csv("project/data_processed/test.csv")
 
 # separate out the target variable
 X_train = training.drop(columns=["billing_position"])

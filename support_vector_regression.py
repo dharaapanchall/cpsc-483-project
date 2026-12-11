@@ -30,8 +30,8 @@ from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 # analyzing the preprocessed dataset (training and testing split)
-train = pd.read_csv("train_scaled.csv")
-test = pd.read_csv("test_scaled.csv")
+train = pd.read_csv("project/data_processed/train_scaled.csv")
+test = pd.read_csv("project/data_processed/test_scaled.csv")
 
 print("Training shape:", train.shape)
 print("Testing shape:", test.shape)

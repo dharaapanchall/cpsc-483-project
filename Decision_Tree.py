@@ -11,15 +11,8 @@ RANDOM_STATE = 42
 
 
 
-try:
-    from google.colab import files
-    if not glob.glob("*marvel_cast*.csv") or not glob.glob("*marvel_master*.csv"):
-        files.upload()
-except ImportError:
-    pass
-
-cast = pd.read_csv(glob.glob("*marvel_cast*.csv")[0])
-master = pd.read_csv(glob.glob("*marvel_master*.csv")[0])
+cast = pd.read_csv("project/data_raw/marvel_cast.csv")
+master = pd.read_csv("project/data_raw/marvel_master.csv")
 print("cast rows:", cast.shape, "| master rows:", master.shape)
 cast.head()
 
